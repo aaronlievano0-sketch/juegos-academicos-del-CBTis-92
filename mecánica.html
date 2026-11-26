@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sopa Dificil - Mecanica</title>
+<style>
+body{margin:0;font-family:Arial;text-align:center}
+.caja{border:3px solid black;margin:8px;padding:5px}
+.titulo{background:#bdbdbd;padding:14px;font-size:20px;font-weight:bold;border:2px solid black;margin:10px 20px}
+#sopa{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;max-width:360px;margin:10px auto}
+.letra{height:30px;font-size:14px;font-weight:bold;background:#eee;border:1px solid #999;border-radius:4px}
+.sel{background:#ffeb3b!important}
+.ok{background:#4caf50!important;color:white}
+.pal{font-weight:bold;font-size:13px}
+.pal.ok2{text-decoration:line-through;color:green}
+button{padding:10px 18px;background:green;color:white;font-size:15px;border:2px solid black;border-radius:8px;margin:4px}
+button.borrar{background:#f44336}
+</style>
+</head>
+<body>
+<div class="caja"><div class="titulo">Juegos academicos del CBTis 92</div></div>
+<div class="caja"><b>Mecanica Industrial - Sopa DIFICIL</b></div>
+<div class="caja">
+<p>Nivel DIFICIL: Pueden estar en vertical, diagonal y al reves!</p>
+<p>Seleccionado: <b id="sel">-</b></p>
+<div id="sopa">
+<button class="letra" onclick="tocar(this)">D</button><button class="letra" onclick="tocar(this)">V</button><button class="letra" onclick="tocar(this)">O</button><button class="letra" onclick="tocar(this)">K</button><button class="letra" onclick="tocar(this)">W</button><button class="letra" onclick="tocar(this)">Z</button><button class="letra" onclick="tocar(this)">P</button><button class="letra" onclick="tocar(this)">F</button><button class="letra" onclick="tocar(this)">W</button><button class="letra" onclick="tocar(this)">E</button><button class="letra" onclick="tocar(this)">S</button><button class="letra" onclick="tocar(this)">B</button>
+<button class="letra" onclick="tocar(this)">F</button><button class="letra" onclick="tocar(this)">U</button><button class="letra" onclick="tocar(this)">K</button><button class="letra" onclick="tocar(this)">N</button><button class="letra" onclick="tocar(this)">O</button><button class="letra" onclick="tocar(this)">O</button><button class="letra" onclick="tocar(this)">A</button><button class="letra" onclick="tocar(this)">I</button><button class="letra" onclick="tocar(this)">Z</button><button class="letra" onclick="tocar(this)">F</button><button class="letra" onclick="tocar(this)">O</button><button class="letra" onclick="tocar(this)">A</button>
+<button class="letra" onclick="tocar(this)">C</button><button class="letra" onclick="tocar(this)">O</button><button class="letra" onclick="tocar(this)">C</button><button class="letra" onclick="tocar(this)">A</button><button class="letra" onclick="tocar(this)">R</button><button class="letra" onclick="tocar(this)">S</button><button class="letra" onclick="tocar(this)">Z</button><button class="letra" onclick="tocar(this)">D</button><button class="letra" onclick="tocar(this)">R</button><button class="letra" onclick="tocar(this)">Y</button><button class="letra" onclick="tocar(this)">C</button><button class="letra" onclick="tocar(this)">C</button>
+<button class="letra" onclick="tocar(this)">A</button><button class="letra" onclick="tocar(this)">R</button><button class="letra" onclick="tocar(this)">L</button><button class="letra" onclick="tocar(this)">S</button><button class="letra" onclick="tocar(this)">J</button><button class="letra" onclick="tocar(this)">O</button><button class="letra" onclick="tocar(this)">G</button><button class="letra" onclick="tocar(this)">F</button><button class="letra" onclick="tocar(this)">S</button><button class="letra" onclick="tocar(this)">O</button><button class="letra" onclick="tocar(this)">I</button><button class="letra" onclick="tocar(this)">A</button>
+<button class="letra" onclick="tocar(this)">L</button><button class="letra" onclick="tocar(this)">H</button><button class="letra" onclick="tocar(this)">T</button><button class="letra" onclick="tocar(this)">L</button><button class="letra" onclick="tocar(this)">G</button><button class="letra" onclick="tocar(this)">I</button><button class="letra" onclick="tocar(this)">T</button><button class="letra" onclick="tocar(this)">Q</button><button class="letra" onclick="tocar(this)">R</button><button class="letra" onclick="tocar(this)">V</button><button class="letra" onclick="tocar(this)">H</button><button class="letra" onclick="tocar(this)">A</button>
+<button class="letra" onclick="tocar(this)">I</button><button class="letra" onclick="tocar(this)">K</button><button class="letra" onclick="tocar(this)">A</button><button class="letra" onclick="tocar(this)">X</button><button class="letra" onclick="tocar(this)">I</button><button class="letra" onclick="tocar(this)">X</button><button class="letra" onclick="tocar(this)">L</button><button class="letra" onclick="tocar(this)">B</button><button class="letra" onclick="tocar(this)">Q</button><button class="letra" onclick="tocar(this)">E</button><button class="letra" onclick="tocar(this)">V</button><button class="letra" onclick="tocar(this)">J</button>
+<button class="letra" onclick="tocar(this)">B</button><button class="letra" onclick="tocar(this)">C</button><button class="letra" onclick="tocar(this)">L</button><button class="letra" onclick="tocar(this)">G</button><button class="letra" onclick="tocar(this)">O</button><button class="letra" onclick="tocar(this)">N</button><button class="letra" onclick="tocar(this)">Y</button><button class="letra" onclick="tocar(this)">O</button><button class="letra" onclick="tocar(this)">X</button><button class="letra" onclick="tocar(this)">R</button><button class="letra" onclick="tocar(this)">S</button><button class="letra" onclick="tocar(this)">R</button>
+<button class="letra" onclick="tocar(this)">R</button><button class="letra" onclick="tocar(this)">S</button><button class="letra" onclick="tocar(this)">A</button><button class="letra" onclick="tocar(this)">P</button><button class="letra" onclick="tocar(this)">B</button><button class="letra" onclick="tocar(this)">A</button><button class="letra" onclick="tocar(this)">R</button><button class="letra" onclick="tocar(this)">O</button><button class="letra" onclick="tocar(this)">L</button><button class="letra" onclick="tocar(this)">N</button><button class="letra" onclick="tocar(this)">E</button><button class="letra" onclick="tocar(this)">A</button>
+<button class="letra" onclick="tocar(this)">A</button><button class="letra" onclick="tocar(this)">E</button><button class="letra" onclick="tocar(this)">D</button><button class="letra" onclick="tocar(this)">Z</button><button class="letra" onclick="tocar(this)">V</button><button class="letra" onclick="tocar(this)">I</button><button class="letra" onclick="tocar(this)">I</button><button class="letra" onclick="tocar(this)">O</button><button class="letra" onclick="tocar(this)">C</button><button class="letra" onclick="tocar(this)">I</button><button class="letra" onclick="tocar(this)">R</button><button class="letra" onclick="tocar(this)">D</button>
+<button class="letra" onclick="tocar(this)">D</button><button class="letra" onclick="tocar(this)">O</button><button class="letra" onclick="tocar(this)">R</button><button class="letra" onclick="tocar(this)">O</button><button class="letra" onclick="tocar(this)">C</button><button class="letra" onclick="tocar(this)">S</button><button class="letra" onclick="tocar(this)">W</button><button class="letra" onclick="tocar(this)">U</button><button class="letra" onclick="tocar(this)">T</button><button class="letra" onclick="tocar(this)">E</button><button class="letra" onclick="tocar(this)">W</button><button class="letra" onclick="tocar(this)">L</button>
+<button class="letra" onclick="tocar(this)">O</button><button class="letra" onclick="tocar(this)">A</button><button class="letra" onclick="tocar(this)">O</button><button class="letra" onclick="tocar(this)">W</button><button class="letra" onclick="tocar(this)">S</button><button class="letra" onclick="tocar(this)">K</button><button class="letra" onclick="tocar(this)">P</button><button class="letra" onclick="tocar(this)">H</button><button class="letra" onclick="tocar(this)">D</button><button class="letra" onclick="tocar(this)">R</button><button class="letra" onclick="tocar(this)">F</button><button class="letra" onclick="tocar(this)">O</button>
+<button class="letra" onclick="tocar(this)">R</button><button class="letra" onclick="tocar(this)">E</button><button class="letra" onclick="tocar(this)">N</button><button class="letra" onclick="tocar(this)">G</button><button class="letra" onclick="tocar(this)">R</button><button class="letra" onclick="tocar(this)">A</button><button class="letra" onclick="tocar(this)">N</button><button class="letra" onclick="tocar(this)">E</button><button class="letra" onclick="tocar(this)">H</button><button class="letra" onclick="tocar(this)">S</button><button class="letra" onclick="tocar(this)">C</button><button class="letra" onclick="tocar(this)">S</button>
+</div>
+<button onclick="verificar()">✔ VERIFICAR</button>
+<button class="borrar" onclick="limpiar()">✖ BORRAR</button>
+<p>Encontradas: <span id="cont">0</span>/10</p>
+<p id="mensaje">Busca la primera: CALIBRADOR esta en vertical</p>
+<div>
+<span class="pal" id="p-TORNO">TORNO</span> | <span class="pal" id="p-FRESA">FRESA</span> | <span class="pal" id="p-TALADRO">TALADRO</span> | <span class="pal" id="p-ENGRANE">ENGRANE</span> | <span class="pal" id="p-TORNILLO">TORNILLO</span><br>
+<span class="pal" id="p-SOLDAR">SOLDAR</span> | <span class="pal" id="p-CALIBRADOR">CALIBRADOR</span> | <span class="pal" id="p-VERNIER">VERNIER</span> | <span class="pal" id="p-BROCA">BROCA</span> | <span class="pal" id="p-LIJA">LIJA</span>
+</div>
+</div>
+<div class="caja"><p>Perez Perez Maria Imelda<br>Alfaro Trejo Evelyn Junueth<br>Lievano Alvarez Aaron Gamaliel - 5B</p></div>
+<script>
+var palabras=["TORNO","FRESA","TALADRO","ENGRANE","TORNILLO","SOLDAR","CALIBRADOR","VERNIER","BROCA","LIJA"];
+var encontradas=[]; var seleccion=[];
+function tocar(b){if(b.className.indexOf("ok")>=0) return; seleccion.push(b.innerHTML); b.className="letra sel"; b.disabled=true; document.getElementById("sel").innerHTML=seleccion.join("");}
+function limpiar(){seleccion=[]; document.getElementById("sel").innerHTML="-"; var btns=document.getElementsByClassName("letra"); for(var i=0;i<btns.length;i++){ if(btns[i].className.indexOf("ok")<0){ btns[i].className="letra"; btns[i].disabled=false; } } }
+function verificar(){var texto=seleccion.join(""); if(texto===""){document.getElementById("mensaje").innerHTML="Primero toca las letras"; return;} var existe=false; for(var i=0;i<palabras.length;i++){ if(palabras[i]===texto) existe=true; } if(existe && encontradas.indexOf(texto)<0){encontradas.push(texto); document.getElementById("mensaje").innerHTML="BIEN! Encontraste "+texto; document.getElementById("cont").innerHTML=encontradas.length; document.getElementById("p-"+texto).className="pal ok2"; var btns=document.getElementsByClassName("letra"); for(var j=0;j<btns.length;j++){ if(btns[j].className.indexOf("sel")>=0) btns[j].className="letra ok"; } if(encontradas.length===10) document.getElementById("mensaje").innerHTML="FELICIDADES! Encontraste las 10, eres un pro!";} else if(encontradas.indexOf(texto)>=0){document.getElementById("mensaje").innerHTML="Esa ya la encontraste"; limpiar();} else {document.getElementById("mensaje").innerHTML="Esa no es, intenta otra vez"; limpiar();} seleccion=[]; document.getElementById("sel").innerHTML="-";}
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adivina la Receta - CBTis 92</title>
+<style>
+body{margin:0;display:flex;justify-content:center;background:white;font-family:Arial}
+.pagina{width:900px;margin:10px}
+.bloque{border:3px solid black;margin-bottom:8px;padding:0;text-align:center}
+.titulo-gris{background:#bdbdbd;padding:14px;font-size:22px;font-weight:bold;border:2px solid black;margin:15px 80px}
+.subtitulo{padding:10px;font-weight:bold}
+.juego{border:3px solid black;padding:20px;text-align:center;min-height:520px}
+.pista{background:#fff3cd;border:2px dashed #e6a800;padding:10px;border-radius:10px;font-size:15px;margin:10px 0}
+.ingredientes{background:#f8f9fa;border:2px solid #333;padding:15px;border-radius:10px;text-align:left;font-size:16px;line-height:1.6}
+.ingredientes b{font-size:18px}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.opciones button{padding:14px;font-size:16px;font-weight:bold;border:2px solid black;border-radius:10px;cursor:pointer;background:#eee}
+.opciones button:hover{background:#ffc107}
+#mensaje{font-size:18px;font-weight:bold;min-height:28px;margin-top:12px}
+#siguiente{background:#03c03c;color:white;border:none;padding:12px 25px;font-size:16px;border-radius:8px;cursor:pointer;display:none;margin:15px auto 0}
+.nombre-final{padding:25px;font-size:18px}
+.correcto{background:#28a745 !important;color:white !important}
+.incorrecto{background:#dc3545 !important;color:white !important}
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <div class="bloque">
+    <div class="titulo-gris">Juegos académicos del CBTis 92</div>
+  </div>
+
+  <div class="bloque">
+    <div class="subtitulo">Preparación de Alimentos y Bebidas - Adivina la Receta</div>
+  </div>
+
+  <div class="juego">
+    <h2 style="margin:0">🍳 ¿Qué receta es?</h2>
+    <p>Aciertos: <span id="aciertos">0</span> | Pregunta: <span id="num">1</span>/8</p>
+
+    <div class="pista">💡 Pista: <span id="pista"></span></div>
+
+    <div class="ingredientes">
+      <b>🧾 Ingredientes:</b><br>
+      <span id="ingredientes"></span>
+    </div>
+
+    <div class="opciones" id="opciones"></div>
+    <div id="mensaje"></div>
+    <button id="siguiente" onclick="siguiente()">Siguiente ➡️</button>
+  </div>
+
+  <div class="bloque">
+    <div class="nombre-final">Pérez Pérez María Imelda<br>Alfaro Trejo Evelyn Junueth<br>Liévano Álvarez Aarón Gamaliel - 5B</div>
+  </div>
+
+</div>
+
+<script>
+const recetas = [
+  { nombre:"Pozole Rojo", pista:"Plato típico de fiestas patrias, se sirve con tostadas y limón.", ingredientes:"Maíz cacahuazintle, carne de cerdo, chile guajillo, lechuga, rábano, cebolla y limón.", opciones:["Pozole Rojo","Menudo","Caldo Tlalpeño","Sopa de Tortilla"] },
+  { nombre:"Tacos al Pastor", pista:"Se preparan en trompo y se sirven con piña.", ingredientes:"Carne de cerdo adobada, achiote, chile guajillo, piña, cebolla, cilantro y tortilla de maíz.", opciones:["Tacos de Canasta","Tacos al Pastor","Tacos Dorados","Burritos"] },
+  { nombre:"Agua de Horchata", pista:"Bebida blanca y dulce, muy fría, ideal para acompañar tacos.", ingredientes:"Arroz, canela, leche, azúcar, vainilla y hielo.", opciones:["Agua de Jamaica","Agua de Horchata","Agua de Tamarindo","Limonada"] },
+  { nombre:"Chiles en Nogada", pista:"Plato patrio con los colores de la bandera.", ingredientes:"Chile poblano, carne molida, frutas, nuez de castilla, granada, perejil y leche.", opciones:["Chiles Rellenos","Chiles en Nogada","Rajas con Crema","Chile en Escabeche"] },
+  { nombre:"Quesadillas de Flor de Calabaza", pista:"Se dobla la tortilla y se dora en comal.", ingredientes:"Tortilla de maíz, flor de calabaza, queso Oaxaca, epazote y salsa verde.", opciones:["Quesadillas de Flor de Calabaza","Sopes","Gorditas","Huaraches"] },
+  { nombre:"Enchiladas Verdes", pista:"Van bañadas en salsa verde y con mucha crema.", ingredientes:"Tortilla de maíz, pollo deshebrado, tomate verde, chile serrano, crema, queso y cebolla.", opciones:["Enchiladas Suizas","Enfrijoladas","Enchiladas Verdes","Entomatadas"] },
+  { nombre:"Flan Napolitano", pista:"Postre frío, cremoso y con caramelo.", ingredientes:"Huevos, leche condensada, leche evaporada, vainilla y azúcar para el caramelo.", opciones:["Gelatina de Fresa","Flan Napolitano","Arroz con Leche","Pay de Limón"] },
+  { nombre:"Sopa de Tortilla", pista:"Sopa caldosa con tortilla frita y crujiente.", ingredientes:"Jitomate, chile pasilla, caldo de pollo, tortilla frita, aguacate, queso y crema.", opciones:["Sopa Azteca / Sopa de Tortilla","Sopa de Fideo","Sopa de Lentejas","Crema de Elote"] }
+];
+
+let actual = 0;
+let aciertos = 0;
+let contestado = false;
+
+function cargar(){
+  contestado = false;
+  document.getElementById("mensaje").textContent = "";
+  document.getElementById("siguiente").style.display = "none";
+  document.getElementById("num").textContent = actual + 1;
+  const r = recetas[actual];
+  document.getElementById("pista").textContent = r.pista;
+  document.getElementById("ingredientes").textContent = r.ingredientes;
+  const cont = document.getElementById("opciones");
+  cont.innerHTML = "";
+  // Mezclar opciones
+  let ops = [...r.opciones].sort(()=> Math.random()-0.5);
+  ops.forEach(op=>{
+    let btn = document.createElement("button");
+    btn.textContent = op;
+    btn.onclick = ()=> verificar(btn, op, r.nombre);
+    cont.appendChild(btn);
+  });
+}
+
+function verificar(boton, elegido, correcto){
+  if(contestado) return;
+  contestado = true;
+  const msg = document.getElementById("mensaje");
+  if(elegido === correcto){
+    boton.classList.add("correcto");
+    msg.textContent = "✅ ¡Correcto! Es " + correcto;
+    msg.style.color = "green";
+    aciertos++;
+    document.getElementById("aciertos").textContent = aciertos;
+  } else {
+    boton.classList.add("incorrecto");
+    msg.textContent = "❌ No es esa. La correcta era: " + correcto;
+    msg.style.color = "red";
+  }
+  document.getElementById("siguiente").style.display = "block";
+  if(actual === recetas.length - 1){
+    document.getElementById("siguiente").textContent = "Ver resultado final 🏆";
+  }
+}
+
+function siguiente(){
+  if(actual < recetas.length - 1){
+    actual++;
+    cargar();
+  } else {
+    document.querySelector(".juego").innerHTML = `<h1>🏆 ¡Juego Terminado!</h1><h2>Acertaste ${aciertos} de ${recetas.length} recetas</h2><p>${aciertos >= 6 ? "¡Eres un chef experto! 👨‍🍳👩‍🍳" : aciertos >= 4 ? "¡Muy bien! Casi eres chef." : "Sigue practicando, ¡tú puedes!"}</p><button onclick="location.reload()" style="padding:12px 25px;background:#03c03c;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer">Jugar otra vez</button>`;
+  }
+}
+
+cargar();
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memorama - Administracion</title>
+<style>
+body{margin:0;font-family:Arial;background:white;text-align:center}
+.caja{border:3px solid black;margin:8px;padding:5px}
+.titulo{background:#bdbdbd;padding:14px;font-size:22px;font-weight:bold;border:2px solid black;margin:10px 20px}
+#tablero{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:500px;margin:10px auto}
+.carta{border:3px solid black;border-radius:8px;height:80px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;background:#007bff;color:white;cursor:pointer}
+.carta.abierta{background:white;color:black}
+.carta.bien{background:#28a745;color:white}
+</style>
+</head>
+<body>
+<div class="caja"><div class="titulo">Juegos academicos del CBTis 92</div></div>
+<div class="caja"><b>Administracion - Memorama</b></div>
+<div class="caja">
+<p>Intentos: <span id="intentos">0</span> | Pares: <span id="pares">0</span>/8</p>
+<p id="mensaje">Toca una carta</p>
+<div id="tablero"></div>
+<button onclick="location.reload()" style="padding:10px 20px;background:green;color:white;font-size:16px">Jugar otra vez</button>
+</div>
+<div class="caja"><p>Perez Perez Maria Imelda<br>Alfaro Trejo Evelyn Junueth<br>Lievano Alvarez Aaron Gamaliel - 5B</p></div>
+
+<script>
+var palabras = ["EMPRESA","FACTURA","GERENTE","CLIENTE","NOMINA","INVENTARIO","VENTAS","CAJA"];
+var cartas = [];
+for(var i=0;i<palabras.length;i++){ cartas.push(palabras[i]); cartas.push(palabras[i]); }
+cartas = cartas.sort(function(){ return Math.random()-0.5; });
+
+var primera = null;
+var primeraDiv = null;
+var bloqueado = false;
+var intentos = 0;
+var paresEncontrados = 0;
+var tablero = document.getElementById("tablero");
+
+for(var j=0;j<cartas.length;j++){
+  var div = document.createElement("div");
+  div.className = "carta";
+  div.innerHTML = "?";
+  div.setAttribute("data-valor", cartas[j]);
+  div.onclick = function(){
+    if(bloqueado) return;
+    if(this.className.indexOf("abierta") !== -1) return;
+    this.className = "carta abierta";
+    this.innerHTML = this.getAttribute("data-valor");
+    if(primera === null){
+      primera = this.getAttribute("data-valor");
+      primeraDiv = this;
+    } else {
+      intentos++;
+      document.getElementById("intentos").innerHTML = intentos;
+      if(primera === this.getAttribute("data-valor")){
+        this.className = "carta bien";
+        primeraDiv.className = "carta bien";
+        paresEncontrados++;
+        document.getElementById("pares").innerHTML = paresEncontrados;
+        document.getElementById("mensaje").innerHTML = "Correcto! Par encontrado";
+        primera = null;
+        if(paresEncontrados === 8){
+          document.getElementById("mensaje").innerHTML = "FELICIDADES! Ganaste en " + intentos + " intentos";
+        }
+      } else {
+        bloqueado = true;
+        document.getElementById("mensaje").innerHTML = "No es par, intenta otra vez";
+        var segDiv = this;
+        var priDiv = primeraDiv;
+        setTimeout(function(){
+          segDiv.className = "carta";
+          segDiv.innerHTML = "?";
+          priDiv.className = "carta";
+          priDiv.innerHTML = "?";
+          bloqueado = false;
+        }, 900);
+        primera = null;
+      }
+    }
+  };
+  tablero.appendChild(div);
+}
+</script>
+</body>
+</html>

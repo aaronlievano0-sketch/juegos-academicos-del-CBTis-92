@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rompecabezas - Robotica</title>
+<style>
+body{margin:0;font-family:Arial;background:white;text-align:center}
+.caja{border:3px solid black;margin:8px;padding:5px}
+.titulo{background:#bdbdbd;padding:14px;font-size:22px;font-weight:bold;border:2px solid black;margin:10px 20px}
+#tablero{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:360px;margin:10px auto}
+.pieza{border:3px solid black;border-radius:10px;height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold;font-size:18px;background:#007bff;color:white;cursor:pointer}
+.pieza.vacio{background:white;border:3px dashed #aaa;color:white}
+.pieza span{font-size:40px}
+button{padding:12px 20px;background:green;color:white;font-size:16px;border:2px solid black;border-radius:8px;margin:5px}
+</style>
+</head>
+<body>
+<div class="caja"><div class="titulo">Juegos academicos del CBTis 92</div></div>
+<div class="caja"><b>Robotica - Rompecabezas</b></div>
+<div class="caja">
+<p>Ordena el robot del 1 al 8</p>
+<p>Movimientos: <span id="mov">0</span></p>
+<p id="mensaje">Toca una pieza al lado del hueco para moverla</p>
+
+<div id="tablero">
+  <div class="pieza" id="c0" onclick="mover(0)"><span>🦾</span>3 - BRAZO</div>
+  <div class="pieza" id="c1" onclick="mover(1)"><span>🤖</span>1 - CABEZA</div>
+  <div class="pieza" id="c2" onclick="mover(2)"><span>🔋</span>5 - BATERIA</div>
+  <div class="pieza" id="c3" onclick="mover(3)"><span>👁️</span>2 - SENSOR</div>
+  <div class="pieza vacio" id="c4" onclick="mover(4)"></div>
+  <div class="pieza" id="c5" onclick="mover(5)"><span>⚙️</span>6 - ENGRANE</div>
+  <div class="pieza" id="c6" onclick="mover(6)"><span>💻</span>7 - CHIP</div>
+  <div class="pieza" id="c7" onclick="mover(7)"><span>🔌</span>8 - CABLE</div>
+  <div class="pieza" id="c8" onclick="mover(8)"><span>🦿</span>4 - PIERNA</div>
+</div>
+
+<p style="font-size:14px">Meta:<br>1 2 3<br>4 5 6<br>7 8 hueco</p>
+<button onclick="location.reload()">Revolver otra vez</button>
+</div>
+<div class="caja"><p>Perez Perez Maria Imelda<br>Alfaro Trejo Evelyn Junueth<br>Lievano Alvarez Aaron Gamaliel - 5B</p></div>
+
+<script>
+var valores = ["3 - BRAZO|🦾","1 - CABEZA|🤖","5 - BATERIA|🔋","2 - SENSOR|👁️","VACIO","6 - ENGRANE|⚙️","7 - CHIP|💻","8 - CABLE|🔌","4 - PIERNA|🦿"];
+var movimientos = 0;
+
+function mover(pos){
+  var vacio = -1;
+  for(var i=0;i<9;i++){ if(valores[i]==="VACIO") vacio=i; }
+  var puede = false;
+  if(pos === vacio-1 && vacio%3!==0) puede=true;
+  if(pos === vacio+1 && pos%3!==0) puede=true;
+  if(pos === vacio-3) puede=true;
+  if(pos === vacio+3) puede=true;
+  if(!puede) return;
+  var temp = valores[pos];
+  valores[pos] = valores[vacio];
+  valores[vacio] = temp;
+  movimientos++;
+  document.getElementById("mov").innerHTML = movimientos;
+  pintar();
+}
+
+function pintar(){
+  for(var i=0;i<9;i++){
+    var div = document.getElementById("c"+i);
+    if(valores[i]==="VACIO"){
+      div.className = "pieza vacio";
+      div.innerHTML = "";
+    } else {
+      var partes = valores[i].split("|");
+      div.className = "pieza";
+      div.innerHTML = "<span>"+partes[1]+"</span>"+partes[0];
+    }
+  }
+  if(valores[0]==="1 - CABEZA|🤖" && valores[1]==="2 - SENSOR|👁️" && valores[2]==="3 - BRAZO|🦾" && valores[3]==="4 - PIERNA|🦿" && valores[4]==="5 - BATERIA|🔋" && valores[5]==="6 - ENGRANE|⚙️" && valores[6]==="7 - CHIP|💻" && valores[7]==="8 - CABLE|🔌"){
+    document.getElementById("mensaje").innerHTML = "FELICIDADES! Armaste el robot!";
+  }
+}
+</script>
+</body>
+</html>

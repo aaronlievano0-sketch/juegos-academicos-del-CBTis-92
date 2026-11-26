@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serpiente - Programacion</title>
+<style>
+body{margin:0;font-family:Arial;background:white;text-align:center}
+.caja{border:3px solid black;margin:8px;padding:5px}
+.titulo{background:#bdbdbd;padding:14px;font-size:22px;font-weight:bold;border:2px solid black;margin:10px 20px}
+canvas{border:3px solid black;background:#e8f5e9;display:block;margin:10px auto}
+.boton{width:60px;height:60px;font-size:28px;background:#007bff;color:white;border:3px solid black;border-radius:10px;margin:3px}
+.boton-inicio{padding:12px 25px;background:green;color:white;font-size:18px;border:2px solid black;border-radius:8px}
+#mensaje{font-weight:bold;font-size:18px}
+</style>
+</head>
+<body>
+<div class="caja"><div class="titulo">Juegos academicos del CBTis 92</div></div>
+<div class="caja"><b>Programacion - Juego de la Serpiente</b></div>
+<div class="caja">
+<p>Puntos: <span id="puntos">0</span> | Mejor: <span id="mejor">0</span></p>
+<p id="mensaje">Dale a INICIAR y come las manzanas</p>
+<canvas id="juego" width="300" height="300"></canvas>
+<button class="boton-inicio" onclick="iniciar()">▶ INICIAR</button>
+<br><br>
+<button class="boton" onclick="cambiar('ARRIBA')">⬆️</button><br>
+<button class="boton" onclick="cambiar('IZQUIERDA')">⬅️</button>
+<button class="boton" onclick="cambiar('ABAJO')">⬇️</button>
+<button class="boton" onclick="cambiar('DERECHA')">➡️</button>
+<p style="font-size:14px">Si te chocas con la pared o contigo mismo, pierdes.<br>Cada manzana = 10 puntos</p>
+</div>
+<div class="caja"><p>Perez Perez Maria Imelda<br>Alfaro Trejo Evelyn Junueth<br>Lievano Alvarez Aaron Gamaliel - 5B</p></div>
+
+<script>
+var canvas = document.getElementById("juego");
+var ctx = canvas.getContext("2d");
+var serpiente = [{x:5, y:5}, {x:4, y:5}, {x:3, y:5}];
+var direccion = "DERECHA";
+var nuevaDireccion = "DERECHA";
+var comida = {x:10, y:10};
+var puntos = 0;
+var mejor = 0;
+var jugando = false;
+var intervalo = null;
+var TAM = 20;
+
+function dibujar(){
+  ctx.clearRect(0,0,300,300);
+  // comida
+  ctx.fillStyle = "red";
+  ctx.font = "18px Arial";
+  ctx.fillText("🍎", comida.x*TAM, comida.y*TAM+18);
+  // serpiente
+  for(var i=0;i<serpiente.length;i++){
+    if(i===0) ctx.fillStyle = "#006400";
+    else ctx.fillStyle = "#28a745";
+    ctx.fillRect(serpiente[i].x*TAM, serpiente[i].y*TAM, TAM-2, TAM-2);
+    ctx.fillStyle = "white";
+    ctx.font = "12px Arial";
+    if(i===0) ctx.fillText("🐍", serpiente[i].x*TAM, serpiente[i].y*TAM+15);
+  }
+}
+
+function ponerComida(){
+  comida.x = Math.floor(Math.random()*15);
+  comida.y = Math.floor(Math.random()*15);
+}
+
+function cambiar(dir){
+  if(dir==="ARRIBA" && direccion!=="ABAJO") nuevaDireccion="ARRIBA";
+  if(dir==="ABAJO" && direccion!=="ARRIBA") nuevaDireccion="ABAJO";
+  if(dir==="IZQUIERDA" && direccion!=="DERECHA") nuevaDireccion="IZQUIERDA";
+  if(dir==="DERECHA" && direccion!=="IZQUIERDA") nuevaDireccion="DERECHA";
+}
+
+function mover(){
+  direccion = nuevaDireccion;
+  var cabeza = {x: serpiente[0].x, y: serpiente[0].y};
+  if(direccion==="DERECHA") cabeza.x++;
+  if(direccion==="IZQUIERDA") cabeza.x--;
+  if(direccion==="ARRIBA") cabeza.y--;
+  if(direccion==="ABAJO") cabeza.y++;
+
+  // choco con pared
+  if(cabeza.x<0 || cabeza.x>=15 || cabeza.y<0 || cabeza.y>=15){
+    terminar();
+    return;
+  }
+  // choco conmigo
+  for(var i=0;i<serpiente.length;i++){
+    if(cabeza.x===serpiente[i].x && cabeza.y===serpiente[i].y){
+      terminar();
+      return;
+    }
+  }
+  serpiente.unshift(cabeza);
+  if(cabeza.x===comida.x && cabeza.y===comida.y){
+    puntos = puntos + 10;
+    document.getElementById("puntos").innerHTML = puntos;
+    if(puntos>mejor){
+      mejor = puntos;
+      document.getElementById("mejor").innerHTML = mejor;
+    }
+    ponerComida();
+  } else {
+    serpiente.pop();
+  }
+  dibujar();
+}
+
+function iniciar(){
+  serpiente = [{x:5, y:5}, {x:4, y:5}, {x:3, y:5}];
+  direccion = "DERECHA";
+  nuevaDireccion = "DERECHA";
+  puntos = 0;
+  document.getElementById("puntos").innerHTML = "0";
+  document.getElementById("mensaje").innerHTML = "A jugar!";
+  ponerComida();
+  jugando = true;
+  if(intervalo!==null) clearInterval(intervalo);
+  intervalo = setInterval(mover, 180);
+  dibujar();
+}
+
+function terminar(){
+  clearInterval(intervalo);
+  jugando = false;
+  document.getElementById("mensaje").innerHTML = "PERDISTE! Hiciste " + puntos + " puntos. Dale a INICIAR otra vez";
+}
+
+dibujar();
+</script>
+</body>
+</html>

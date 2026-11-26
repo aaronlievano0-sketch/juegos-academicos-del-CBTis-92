@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trabajo Social - Opción Múltiple</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:flex;justify-content:center;background:white;font-family:Arial}
+.pagina{width:100%;max-width:900px;margin:5px;padding:5px}
+.bloque{border:3px solid black;margin-bottom:8px;padding:0;text-align:center}
+.titulo-gris{background:#bdbdbd;padding:14px;font-size:22px;font-weight:bold;border:2px solid black;margin:10px 20px}
+.subtitulo{padding:10px;font-weight:bold}
+.juego{border:3px solid black;padding:15px;text-align:center;min-height:480px}
+#pregunta{font-size:20px;font-weight:bold;background:#e8f0fe;border:2px solid #333;padding:15px;border-radius:10px;margin:10px 0}
+#opciones{display:grid;gap:12px;margin-top:15px}
+#opciones button{padding:15px;font-size:16px;border:2px solid black;border-radius:10px;background:#eee;cursor:pointer;text-align:left}
+#opciones button:hover{background:#ffc107}
+#opciones button.correcto{background:#28a745 !important;color:white}
+#opciones button.incorrecto{background:#dc3545 !important;color:white}
+#mensaje{font-size:18px;font-weight:bold;min-height:28px;margin-top:12px}
+#explicacion{font-size:15px;background:#fff3cd;padding:10px;border-radius:8px;display:none;margin-top:10px}
+#siguiente{background:#03c03c;color:white;border:none;padding:12px 25px;font-size:16px;border-radius:8px;cursor:pointer;display:none;margin:15px auto 0}
+.barra{height:18px;background:#eee;border:2px solid black;border-radius:10px;overflow:hidden}
+#progreso{height:100%;background:#28a745;width:0%;transition:0.3s}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <div class="bloque"><div class="titulo-gris">Juegos académicos del CBTis 92</div></div>
+  <div class="bloque"><div class="subtitulo">Trabajo Social - Opción Múltiple</div></div>
+
+  <div class="juego">
+    <p style="margin:5px">Aciertos: <span id="aciertos">0</span> | Pregunta: <span id="num">1</span>/8</p>
+    <div class="barra"><div id="progreso"></div></div>
+    <div id="pregunta"></div>
+    <div id="opciones"></div>
+    <div id="mensaje"></div>
+    <div id="explicacion"></div>
+    <button id="siguiente" onclick="siguiente()">Siguiente ➡️</button>
+  </div>
+
+  <div class="bloque">
+    <div style="padding:20px;font-size:17px">Pérez Pérez María Imelda<br>Alfaro Trejo Evelyn Junueth<br>Liévano Álvarez Aarón Gamaliel - 5B</div>
+  </div>
+</div>
+
+<script>
+const preguntas = [
+  { q:"¿Cuál es el objetivo principal del Trabajo Social?", ops:["Castigar a las personas","Ayudar a las personas y comunidades a mejorar su bienestar y resolver sus problemas","Solo dar dinero","Hacer trámites en el gobierno"], correcta:1, exp:"El Trabajo Social busca el bienestar y la justicia social." },
+  { q:"¿Qué es la empatía en Trabajo Social?", ops:["Ignorar los sentimientos del otro","Ponerse en el lugar de la otra persona y entender lo que siente","Dar consejos sin escuchar","Juzgar a la persona"], correcta:1, exp:"Empatía es comprender y respetar lo que siente la otra persona." },
+  { q:"¿Cuál es una herramienta principal del trabajador social?", ops:["La entrevista","El martillo","La calculadora","El microscopio"], correcta:0, exp:"La entrevista permite conocer la situación y necesidades de la persona." },
+  { q:"¿Qué significa la confidencialidad en Trabajo Social?", ops:["Contar todo lo que dice el usuario","No compartir la información privada del usuario sin su permiso","Publicar los casos en redes","Hablar del caso con cualquiera"], correcta:1, exp:"Todo lo que dice el usuario es privado y se debe proteger." },
+  { q:"¿Qué es una comunidad?", ops:["Un grupo de personas que comparten un lugar, intereses o cultura","Solo una escuela","Una sola familia","Un edificio"], correcta:0, exp:"Comunidad es un grupo que comparte territorio, cultura o intereses." },
+  { q:"¿Qué hace un trabajador social en una escuela?", ops:["Solo da clases","Apoya a alumnos y familias con problemas familiares, económicos o de conducta","Solo revisa calificaciones","Solo hace limpieza"], correcta:1, exp:"Apoya a estudiantes y familias para que no abandonen la escuela." },
+  { q:"¿Cuál es un valor importante del Trabajo Social?", ops:["La discriminación","El respeto a los derechos humanos","La indiferencia","La violencia"], correcta:1, exp:"El Trabajo Social defiende los derechos humanos y la dignidad." },
+  { q:"Si un compañero sufre violencia en su casa, ¿qué debe hacer el trabajador social?", ops:["Ignorarlo","Escucharlo, orientarlo y canalizarlo a una institución de apoyo","Burlarse de él","Decirle que es su culpa"], correcta:1, exp:"Se debe escuchar sin juzgar y canalizar a instituciones de ayuda." }
+];
+
+let actual = 0;
+let aciertos = 0;
+let contestado = false;
+
+function cargar(){
+  contestado = false;
+  document.getElementById("mensaje").textContent = "";
+  document.getElementById("explicacion").style.display = "none";
+  document.getElementById("siguiente").style.display = "none";
+  document.getElementById("num").textContent = actual + 1;
+  document.getElementById("progreso").style.width = (actual / preguntas.length * 100) + "%";
+  const p = preguntas[actual];
+  document.getElementById("pregunta").textContent = p.q;
+  const cont = document.getElementById("opciones");
+  cont.innerHTML = "";
+  p.ops.forEach((op, i)=>{
+    let btn = document.createElement("button");
+    btn.textContent = op;
+    btn.onclick = ()=> verificar(btn, i, p);
+    cont.appendChild(btn);
+  });
+}
+
+function verificar(boton, indice, p){
+  if(contestado) return;
+  contestado = true;
+  const msg = document.getElementById("mensaje");
+  const exp = document.getElementById("explicacion");
+  if(indice === p.correcta){
+    boton.classList.add("correcto");
+    msg.textContent = "✅ ¡Correcto!";
+    msg.style.color = "green";
+    aciertos++;
+    document.getElementById("aciertos").textContent = aciertos;
+  } else {
+    boton.classList.add("incorrecto");
+    msg.textContent = "❌ Incorrecto";
+    msg.style.color = "red";
+    // Mostrar cuál era la correcta
+    const botones = document.getElementById("opciones").children;
+    botones[p.correcta].classList.add("correcto");
+  }
+  exp.textContent = "💡 " + p.exp;
+  exp.style.display = "block";
+  document.getElementById("siguiente").style.display = "block";
+  if(actual === preguntas.length - 1){
+    document.getElementById("siguiente").textContent = "Ver resultado final 🏆";
+  }
+}
+
+function siguiente(){
+  if(actual < preguntas.length - 1){
+    actual++;
+    cargar();
+  } else {
+    document.querySelector(".juego").innerHTML = `<h1>🏆 ¡Juego Terminado!</h1><h2>Acertaste ${aciertos} de ${preguntas.length}</h2><p style="font-size:18px">${aciertos >= 6 ? "¡Excelente! Serás una gran trabajadora social ❤️" : aciertos >= 4 ? "¡Muy bien! Vas por buen camino." : "Sigue estudiando, ¡tú puedes!"}</p><button onclick="location.reload()" style="padding:12px 25px;background:#03c03c;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer">Jugar otra vez</button>`;
+  }
+}
+
+cargar();
+</script>
+</body>
+</html>
